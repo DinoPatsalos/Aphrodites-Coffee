@@ -105,13 +105,20 @@ files['index.html'] = page({
   jsonLd: {
     '@context': 'https://schema.org',
     '@type': 'Store',
+    '@id': `${siteUrl}/#business`,
     name: site.name,
+    alternateName: "Aphrodite's Coffee Roastery",
+    description: `${about.paragraphs[0]} ${site.description}`,
+    slogan: 'Coffees of Distinction!',
+    foundingDate: '2021',
+    founder: { '@type': 'Person', name: 'Nick Patsalos' },
+    areaServed: { '@type': 'Country', name: 'South Africa' },
     url: `${siteUrl}/`,
     image: `${siteUrl}/images/hero-og.jpg`,
     logo: `${siteUrl}/images/logo.webp`,
     email: site.email,
     telephone: `+${site.whatsapp}`,
-    address: { '@type': 'PostalAddress', streetAddress: '313 Cape Road, Newton Park', addressLocality: 'Gqeberha', postalCode: '6045', addressCountry: 'ZA' },
+    address: { '@type': 'PostalAddress', streetAddress: '313 Cape Road, Newton Park', addressLocality: 'Gqeberha', addressRegion: 'Eastern Cape', postalCode: '6045', addressCountry: 'ZA' },
     sameAs: [site.instagram, site.facebook],
   },
   body: `<section class="hero dark"><div class="wrap">
@@ -161,7 +168,7 @@ for (const p of products) {
     title: `${p.name} | ${site.name}`,
     description: summary.length > 155 ? summary.slice(0, 154).replace(/\s+\S*$/, '') + '…' : summary,
     ogImage: `${p.image}-og.jpg`,
-    jsonLd: {
+    jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: p.name,
@@ -169,8 +176,12 @@ for (const p of products) {
       image: `${siteUrl}/images/${p.image}-og.jpg`,
       description: summary,
       brand: { '@type': 'Brand', name: site.name },
-      offers: { '@type': 'Offer', url: `${siteUrl}/${path}`, price: p.price.toFixed(2), priceCurrency: 'ZAR', availability: `https://schema.org/${p.inStock ? 'InStock' : 'OutOfStock'}` },
-    },
+      offers: { '@type': 'Offer', url: `${siteUrl}/${path}`, price: p.price.toFixed(2), priceCurrency: 'ZAR', availability: `https://schema.org/${p.inStock ? 'InStock' : 'OutOfStock'}`, seller: { '@type': 'Organization', '@id': `${siteUrl}/#business`, name: site.name, url: `${siteUrl}/` } },
+    }, {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [['Home', ''], ['Products', '#products'], [p.name, path]].map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${siteUrl}/${to}` })),
+    }],
     body: `<div class="wrap detail-wrap">
   <a class="back" href="${url('#products')}"><span>${icons.back}</span>Browse products</a>
   <div class="detail">
