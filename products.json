@@ -9,7 +9,13 @@
     "category": "Blends",
     "in_stock": true,
     "roast": "Medium-Dark",
-    "notes": ["Dark Chocolate", "Hazelnut", "Honey", "Raisin", "Caramel"],
+    "notes": [
+      "Dark Chocolate",
+      "Hazelnut",
+      "Honey",
+      "Raisin",
+      "Caramel"
+    ],
     "colour": "#2f5a2c"
   },
   {
@@ -22,7 +28,12 @@
     "category": "Blends",
     "in_stock": true,
     "roast": "Medium-Dark",
-    "notes": ["Dark Chocolate", "Toasted Almond", "Caramel", "Stone Fruit"],
+    "notes": [
+      "Dark Chocolate",
+      "Toasted Almond",
+      "Caramel",
+      "Stone Fruit"
+    ],
     "colour": "#2c4a66"
   },
   {
@@ -33,9 +44,14 @@
     "price_zar": 385,
     "image_url": "/images/products/sardinia-bay-sunset.jpg",
     "category": "Blends",
-    "in_stock": false,
+    "in_stock": true,
     "roast": "Medium-Dark",
-    "notes": ["Milk Chocolate", "Golden Caramel", "Red Berries", "Citrus Zest"],
+    "notes": [
+      "Milk Chocolate",
+      "Golden Caramel",
+      "Red Berries",
+      "Citrus Zest"
+    ],
     "colour": "#a8401a"
   }
 ]
