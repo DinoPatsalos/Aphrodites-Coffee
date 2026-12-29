@@ -1,106 +1,58 @@
 // ─────────────────────────────────────────────────────────────
 //  ALL EDITABLE SITE CONTENT LIVES HERE.
-//  Change a price, mark something out of stock, add a coffee —
-//  then commit & push. The live site updates automatically.
+//  Except products: those are in products.json, edited at /admin.
+//  Commit & push, and the live site updates automatically.
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
   name: "Aphrodite's Coffee",
+  repo: 'DinoPatsalos/Aphrodites-Coffee', // where /admin saves products
   whatsapp: '27686466784', // international format, no + or spaces
   email: 'aphroditescoffee@gmail.com',
   address: '313 Cape Road, Newton Park, 6045',
   instagram: 'https://instagram.com/aphrodites_coffee',
-  facebook: 'https://facebook.com/aphroditescoffee',
+  facebook: 'https://www.facebook.com/aphroditescoffee',
+  google: 'https://www.google.com/search?kgmid=/g/11rxxvn7sg&q=Aphrodite%27s+Coffee+Roasters', // Google Business Profile
   description: 'Nelson Mandela Bay, South Africa. 100% Arabica Coffee. Buy any 2kg...Get 5% off!',
 };
 
 export const hero = {
-  eyebrow: 'Mastering the craft of coffee roasting',
-  title: 'Exceptional artisanal roasted coffee.',
-  text: `Great coffee starts with the roasting process. Based in Gqeberha, Nelson Mandela Bay, South Africa. 100% Arabica Coffee – Buy any 2kg... Get 5% off!`,
-  caption: 'Espresso crema is the golden-brown foam that comes from great roasting.',
+  title: 'Exceptional artisanal roasted coffee',
+  text: 'Great coffee starts with the roasting process. Based in Gqeberha, Nelson Mandela Bay, South Africa. 100% Arabica Coffee – Buy any 2kg... Get 5% off!',
 };
 
-const delivery = [
-  '🚗Local delivery in Port Elizabeth is free (T&C’s apply). Collection from our roastery by arrangement',
-  '🚚For nationwide delivery across South Africa, we arrange a courier service. Price of goods exclude delivery (enquire).',
-  '🔸To order, simply WhatsApp us.',
+// Shown on every product page.
+export const delivery = [
+  'Local delivery in Port Elizabeth is free (T&C’s apply). Collection from our roastery by arrangement.',
+  'For nationwide delivery across South Africa, we arrange a courier service. Price of goods exclude delivery (enquire).',
 ];
 
-// slug    → page address: /products/<slug>/
-// image   → static/images/<image>.webp, <image>-thumb.webp and <image>-og.jpg
-// oldPath → address on the previous website, forwarded to the new page
-export const products = [
-  {
-    slug: 'sardinia-bay-sunset',
-    name: 'Sardinia Bay Sunset -1kg',
-    price: 385,
-    sku: 'SKU-000007',
-    inStock: false,
-    image: 'sardinia-bay-sunset',
-    oldPath: 'products/new-product-2',
-    description: [
-      '♨️ROASTING SOON!',
-      '🔥Medium-Dark',
-      '🔸A smooth and well-rounded blend, bringing together the distinctive character of South America, Central America and East Africa. Enjoy a rich, mellow body complemented by natural sweetness and delicate fruity undertones. Layers of chocolate and caramel are balanced with a gentle citrus brightness. Finishing with a pleasant sweetness and a clean, lingering aftertaste.',
-      '🪉 Milk Chocolate · Golden Caramel · Red Berries · Citrus Zest',
-      '🔸Suitable for all brew methods',
-      '🔸Choice of beans or ground coffee.',
-      ...delivery,
-    ],
-  },
-  {
-    slug: 'tsitsikamma-forest',
-    name: 'Tsitsikamma Forest -1kg',
-    price: 385,
-    sku: 'SKU-000006',
-    inStock: true,
-    image: 'tsitsikamma-forest',
-    oldPath: 'products/new-product',
-    description: [
-      '🔥Medium-Dark',
-      '🔸A rich and well-rounded blend featuring dark chocolate, hazelnut, honey and raisin notes. A full, smooth body delivers a satisfying mouthfeel, balanced by a gentle fruity brightness. The finish is pleasantly sweet, with lingering hints of chocolate and caramel.',
-      '🪉 Dark Chocolate · Hazelnut · Honey · Raisin · Caramel',
-      '🔸Suitable for all brew methods',
-      '🔸Choice of beans or ground coffee.',
-      ...delivery,
-    ],
-  },
-  {
-    slug: 'namaqualand',
-    name: 'Namaqualand -1kg',
-    price: 385,
-    sku: 'SKU-000004',
-    inStock: true,
-    image: 'namaqualand',
-    oldPath: 'products/cmxiv0hx600007mypgwag1oxu',
-    description: [
-      '🔥Medium-Dark',
-      '🔸A rich, well-rounded cup with a dark chocolate base and toasted nut undertones. Caramel sweetness unfolds across the palate, complemented by hints of stone fruit. A gentle, lively acidity adds brightness and balance, bringing together the character of Central and South America with East Africa. Medium-bodied with a silky mouthfeel, finishing clean, sweet and pleasantly lingering.',
-      '🪉 Dark Chocolate · Toasted Almond · Caramel · Stone Fruit',
-      '🔸Versatile with all brew methods',
-      '🔸Choice of beans or ground coffee',
-      ...delivery,
-    ],
-  },
+export const howToOrder = [
+  { title: 'Choose your coffee', text: 'Every coffee is sold by the kilogram, as beans or ground. Buy any 2kg and get 5% off.' },
+  { title: 'WhatsApp us', text: 'Tap the order button and your message is written for you. There is no online checkout: you deal with us directly.' },
+  { title: 'Delivered or collected', text: 'Free local delivery in Port Elizabeth (T&C’s apply), collection by arrangement, or a courier anywhere in South Africa.' },
 ];
+
+// Addresses on the previous website, forwarded to the matching product.
+export const oldProductPaths = {
+  'products/new-product': 'tsitsikamma-forest',
+  'products/new-product-2': 'sardinia-bay-sunset',
+  'products/cmxiv0hx600007mypgwag1oxu': 'namaqualand',
+};
 
 export const reviews = [
-  { name: 'Willem', image: 'review-willem', text: '🔸Nick, your Sparta blend is immaculate. Perfect taste for me. 👏' },
-  { name: 'Sanet', image: 'review-sanet', text: '🔸Just had a VERY GOOD cup of coffee! (Route 62 blend)' },
-  { name: 'Carlo F', image: 'review-carlo', text: '🔸Your ‘Lions Head’ blend is fantastic! I am enjoying my morning espresso!' },
-  { name: 'Leonette.', image: 'review-leonette', text: '🔸The Baviaanskloof Blend was lovely and flavourful. The finer grind worked perfectly for my aeropress.' },
-  { name: 'Rhys B.', image: 'review-rhys', text: "🔸Freshly roasted, high-quality coffee beans make all the difference, always a great cup. Additionally, Nick's insights and recommendations are always top notch." },
-  { name: 'Pillip V.', image: 'review-pillip', text: "🔸We are so happy with Aphrodite's Coffee and the service is top rate. Best Greek Coffee in South Africa!" },
+  { name: 'Rhys B.', text: "Freshly roasted, high-quality coffee beans make all the difference, always a great cup. Additionally, Nick's insights and recommendations are always top notch." },
+  { name: 'Willem', text: 'Nick, your Sparta blend is immaculate. Perfect taste for me. 👏' },
+  { name: 'Pillip V.', text: "We are so happy with Aphrodite's Coffee and the service is top rate. Best Greek Coffee in South Africa!" },
+  { name: 'Leonette', text: 'The Baviaanskloof Blend was lovely and flavourful. The finer grind worked perfectly for my aeropress.' },
+  { name: 'Sanet', text: 'Just had a VERY GOOD cup of coffee! (Route 62 blend)' },
+  { name: 'Carlo F', text: 'Your ‘Lions Head’ blend is fantastic! I am enjoying my morning espresso!' },
 ];
 
-export const gallery = [
-  { image: 'gallery-beans', alt: 'Close-up of roasted coffee beans' },
-  { image: 'gallery-mug', alt: 'Steaming mug of black coffee with candles and dried orange slices' },
-  { image: 'gallery-espresso', alt: 'Two glasses of espresso being poured from an espresso machine' },
-  { image: 'gallery-roast-guide', alt: 'Coffee roast guide, from light to dark roasts' },
-  { image: 'gallery-fresh-coffee', alt: 'Whole beans versus ground coffee: fresh coffee makes better coffee' },
-  { image: 'gallery-species', alt: 'Guide to coffee bean varieties and species' },
+export const guides = [
+  { image: 'gallery-roast-guide', title: 'Roast guide', alt: 'Coffee roast guide, from light to dark roasts' },
+  { image: 'gallery-fresh-coffee', title: 'Beans or ground?', alt: 'Whole beans versus ground coffee: fresh coffee makes better coffee' },
+  { image: 'gallery-species', title: 'Varieties and species', alt: 'Guide to coffee bean varieties and species' },
 ];
 
 export const about = {

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Admin | Aphrodite's Coffee</title>
+<link rel="icon" href="{{base}}favicon.ico">
+<link rel="stylesheet" href="{{base}}admin/admin.css">
+</head>
+<body data-repo="{{repo}}" data-base="{{base}}">
+<header><div><a href="{{base}}">Aphrodite's Coffee</a><button type="button" class="ghost" id="lock" hidden>Sign out</button></div></header>
+<main>
+<noscript>The admin page needs JavaScript.</noscript>
+
+<form id="setup" hidden>
+  <h1>Set up this device</h1>
+  <p>You do this once on each computer or phone. After that you only need your password.</p>
+  <ol>
+    <li><a href="https://github.com/settings/personal-access-tokens/new?name=Aphrodites+Coffee+admin&amp;target_name={{owner}}&amp;contents=write" target="_blank" rel="noopener">Create an access key on GitHub</a> (opens in a new tab).</li>
+    <li>Under “Repository access”, choose “Only select repositories” and pick <strong>{{repo}}</strong>.</li>
+    <li>Under “Permissions”, check that Contents is “Read and write”. Pick an expiry date, then generate it.</li>
+    <li>Copy the key and paste it here.</li>
+  </ol>
+  <div class="field"><label for="token">GitHub access key</label><input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+  <div class="field"><label for="new-password">Choose a password</label><input id="new-password" type="password" required minlength="10" autocomplete="new-password"><p class="hint">At least 10 characters. It locks the key on this device and is never sent anywhere.</p></div>
+  <div class="field"><label for="new-password-2">Repeat the password</label><input id="new-password-2" type="password" required minlength="10" autocomplete="new-password"></div>
+  <p class="error" role="alert"></p>
+  <button class="main" type="submit" data-busy="Checking…">Finish setup</button>
+</form>
+
+<form id="login" hidden>
+  <h1>Sign in</h1>
+  <div class="field"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+  <p class="error" role="alert"></p>
+  <div class="buttons"><button class="main" type="submit" data-busy="Signing in…">Sign in</button><button class="ghost" type="button" id="forget">Set up again</button></div>
+</form>
+
+<section id="list" hidden>
+  <p id="status" role="status"></p>
+  <div class="head"><div><h1>Products</h1><p id="count"></p></div><button class="main" type="button" id="add">Add product</button></div>
+  <ul id="rows"></ul>
+</section>
+
+<form id="edit" hidden novalidate>
+  <h1 id="edit-title"></h1>
+  <div class="field"><label for="title">Title</label><input id="title" maxlength="150"><p class="hint">Include the size, for example “Namaqualand 1kg”.</p></div>
+  <div class="field"><label for="slug">Web address</label><input id="slug" autocapitalize="off" spellcheck="false"><p class="hint" id="slug-hint"></p></div>
+  <div class="pair">
+    <div class="field"><label for="price">Price in rand</label><input id="price" type="number" min="0" step="0.01" inputmode="decimal"></div>
+    <div class="field"><label for="category">Category</label><input id="category" list="categories" maxlength="60"><datalist id="categories"></datalist></div>
+  </div>
+  <div class="field"><label class="switch"><input id="stock" type="checkbox" role="switch">In stock</label></div>
+  <div class="field"><label for="photo">Photo</label><div id="preview"></div><input id="photo" type="file" accept="image/*"><p class="hint">Cropped to a square from the middle.</p></div>
+  <div class="field"><label for="description">Description</label><textarea id="description" maxlength="5000"></textarea></div>
+  <div class="field"><label for="notes">Tasting notes (optional)</label><input id="notes"><p class="hint">Separate with commas.</p></div>
+  <div class="pair">
+    <div class="field"><label for="roast">Roast (optional)</label><input id="roast" maxlength="40"></div>
+    <div class="field"><label for="colour">Page colour</label><input id="colour" type="color"><p class="hint">Suggested from the photo.</p></div>
+  </div>
+  <p class="error" role="alert"></p>
+  <div class="buttons"><button class="main" type="submit" data-busy="Saving…">Save product</button><button class="ghost" type="button" id="cancel">Cancel</button><button class="danger" type="button" id="delete">Delete</button></div>
+</form>
+</main>
+<script type="module" src="{{base}}admin/admin.js"></script>
+</body>
+</html>

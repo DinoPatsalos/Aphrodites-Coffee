@@ -26,6 +26,8 @@ current site in search. The marker disappears automatically when the site is reb
 If only path-preserving forwarding is available, that works too: the new site forwards the old product paths itself.
 
 - [ ] Verify the new domain in Search Console and Bing, and submit `https://aphrodites.coffee/sitemap.xml`.
+- [ ] Set up `/admin` again on each device: browsers store the access key per web address.
+- [ ] Add `https://aphrodites.coffee/google-feed.xml` in Google Merchant Center (see README).
 - [ ] Use Search Console's Change of Address tool (needs both domains verified and the redirects live).
 - [ ] Update the link on Google Business Profile, Instagram, Facebook, WhatsApp Business and any directories.
 

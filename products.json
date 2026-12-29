@@ -1,0 +1,41 @@
+[
+  {
+    "id": "SKU-000006",
+    "slug": "tsitsikamma-forest",
+    "title": "Tsitsikamma Forest 1kg",
+    "description": "A rich and well-rounded blend featuring dark chocolate, hazelnut, honey and raisin notes. A full, smooth body delivers a satisfying mouthfeel, balanced by a gentle fruity brightness. The finish is pleasantly sweet, with lingering hints of chocolate and caramel.\n\nSuitable for all brew methods. Choice of beans or ground coffee.",
+    "price_zar": 385,
+    "image_url": "/images/products/tsitsikamma-forest.jpg",
+    "category": "Blends",
+    "in_stock": true,
+    "roast": "Medium-Dark",
+    "notes": ["Dark Chocolate", "Hazelnut", "Honey", "Raisin", "Caramel"],
+    "colour": "#2f5a2c"
+  },
+  {
+    "id": "SKU-000004",
+    "slug": "namaqualand",
+    "title": "Namaqualand 1kg",
+    "description": "A rich, well-rounded cup with a dark chocolate base and toasted nut undertones. Caramel sweetness unfolds across the palate, complemented by hints of stone fruit. A gentle, lively acidity adds brightness and balance, bringing together the character of Central and South America with East Africa. Medium-bodied with a silky mouthfeel, finishing clean, sweet and pleasantly lingering.\n\nVersatile with all brew methods. Choice of beans or ground coffee.",
+    "price_zar": 385,
+    "image_url": "/images/products/namaqualand.jpg",
+    "category": "Blends",
+    "in_stock": true,
+    "roast": "Medium-Dark",
+    "notes": ["Dark Chocolate", "Toasted Almond", "Caramel", "Stone Fruit"],
+    "colour": "#2c4a66"
+  },
+  {
+    "id": "SKU-000007",
+    "slug": "sardinia-bay-sunset",
+    "title": "Sardinia Bay Sunset 1kg",
+    "description": "A smooth and well-rounded blend, bringing together the distinctive character of South America, Central America and East Africa. Enjoy a rich, mellow body complemented by natural sweetness and delicate fruity undertones. Layers of chocolate and caramel are balanced with a gentle citrus brightness. Finishing with a pleasant sweetness and a clean, lingering aftertaste.\n\nSuitable for all brew methods. Choice of beans or ground coffee.",
+    "price_zar": 385,
+    "image_url": "/images/products/sardinia-bay-sunset.jpg",
+    "category": "Blends",
+    "in_stock": false,
+    "roast": "Medium-Dark",
+    "notes": ["Milk Chocolate", "Golden Caramel", "Red Berries", "Citrus Zest"],
+    "colour": "#a8401a"
+  }
+]
