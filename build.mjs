@@ -98,7 +98,9 @@ ${noindex || isPreview ? '<meta name="robots" content="noindex">' : `<link rel="
 <meta property="og:url" content="${abs(path)}">
 <meta property="og:image" content="${abs(ogImage)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${url('favicon.ico')}">
+<link rel="icon" href="${url('favicon.ico')}" sizes="32x32">
+<link rel="icon" href="${url('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${url('apple-touch-icon.png')}">
 <link rel="preload" href="${url('fonts/sofia-sans-extra-condensed.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url('style.css')}">
 ${graph ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>` : ''}

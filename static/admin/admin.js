@@ -215,6 +215,7 @@ function photoEl(url) {
 }
 
 function renderList() {
+  renderTodo();
   $('count').textContent = products.length === 1 ? '1 product' : `${products.length} products`;
   $('rows').replaceChildren(
     ...products.map((p) => {
@@ -236,19 +237,102 @@ async function toggleStock(id, inStock) {
   controls.forEach((c) => (c.disabled = true));
   setStatus('Saving…');
   try {
-    const title = products.find((p) => p.id === id).title;
+    const { title } = products.find((p) => p.id === id);
+    let was;
     await save(`${title}: ${inStock ? 'in stock' : 'out of stock'}`, (list) => {
       const p = list.find((x) => x.id === id);
       if (!p) throw new Error('This product was deleted somewhere else. Reload the page.');
+      was = { ...p };
       p.in_stock = inStock;
       return list;
     });
+    remind(was, products.find((p) => p.id === id));
   } catch (e) {
     watching++;
     setStatus(e.message, 'bad');
   }
   controls.forEach((c) => (c.disabled = false));
   renderList();
+}
+
+/* ── Reminders for WhatsApp and Google, which are updated by hand ── */
+
+const TODO = 'aphrodites-admin-todo';
+const readTodo = () => JSON.parse(localStorage.getItem(TODO) ?? '{}');
+// Works out what the other catalogues need after a save. `before` is null for a
+// new product and `after` is null for a deleted one.
+function remind(before, after) {
+  const todo = readTodo();
+  const { id, title } = after ?? before;
+  const old = todo[id];
+  const changes = new Set(old?.changes);
+  if (!after) {
+    if (old?.kind === 'add') delete todo[id]; // never reached the other catalogues
+    else todo[id] = { kind: 'delete', title: old?.title ?? title, changes: [] };
+  } else {
+    if (before) {
+      if (before.title !== after.title) changes.add('title');
+      if (before.price_zar !== after.price_zar) changes.add('price');
+      if (before.description !== after.description) changes.add('description');
+      if (before.image_url !== after.image_url) changes.add('photo');
+      if (before.in_stock !== after.in_stock) changes.has('stock') ? changes.delete('stock') : changes.add('stock');
+    }
+    if (!before || old?.kind === 'add') todo[id] = { kind: 'add', title, changes: [] };
+    // Keep the title the other catalogues still show, so it can be found there.
+    else if (changes.size) todo[id] = { kind: 'edit', title: old?.title ?? before.title, changes: [...changes] };
+    else delete todo[id];
+  }
+  localStorage.setItem(TODO, JSON.stringify(todo));
+}
+
+function copyButton(label, text) {
+  const button = el('button', { type: 'button', className: 'ghost', textContent: `Copy ${label}` });
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Could not copy';
+    }
+    setTimeout(() => (button.textContent = `Copy ${label}`), 2000);
+  });
+  return button;
+}
+
+function renderTodo() {
+  const entries = Object.entries(readTodo());
+  $('todo').hidden = entries.length === 0;
+  $('todo-rows').replaceChildren(
+    ...entries.map(([id, t]) => {
+      const p = products.find((x) => x.id === id);
+      const has = (c) => t.kind === 'add' || t.changes.includes(c);
+      const steps = [];
+      const copies = [];
+      if (t.kind === 'delete' || !p) steps.push('Delete it.');
+      else {
+        if (t.kind === 'add') steps.push(`Add it at ${money(p.price_zar)}.`);
+        if (t.kind === 'edit') {
+          const edits = t.changes.filter((c) => c !== 'stock');
+          if (edits.length) steps.push(`Change the ${edits.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`);
+        }
+        if (t.changes.includes('stock')) steps.push(p.in_stock ? 'Show it again: it is back in stock.' : 'Hide it: it is out of stock.');
+        else if (t.kind === 'add' && !p.in_stock) steps.push('Keep it hidden: it is out of stock.');
+        if (has('title')) copies.push(copyButton('title', p.title));
+        if (has('price')) copies.push(copyButton('price', p.price_zar.toFixed(2)));
+        if (has('description')) copies.push(copyButton('description', p.description));
+        if (has('photo')) copies.push(el('a', { className: 'button', target: '_blank', rel: 'noopener', href: `https://raw.githubusercontent.com/${repo}/${BRANCH}/static${p.image_url}`, textContent: 'Open photo' }));
+      }
+      const done = el('button', { type: 'button', className: 'main', textContent: 'Done' });
+      done.setAttribute('aria-label', `${t.title} done`);
+      done.addEventListener('click', () => {
+        const todo = readTodo();
+        delete todo[id];
+        localStorage.setItem(TODO, JSON.stringify(todo));
+        renderTodo();
+      });
+      return el('li', {}, el('strong', { textContent: t.title }), el('p', { textContent: steps.join(' ') }), el('div', { className: 'buttons' }, ...copies, done));
+    })
+  );
 }
 
 /* ── Add and edit ─────────────────────────────────────────── */
@@ -346,17 +430,24 @@ onSubmit($('edit'), async () => {
         { path: `static${thumbOf(imageUrl)}`, content: photo.thumb.split(',')[1] },
       ]
     : [];
+  let was = null;
+  let savedId = id;
   await save(
     `${id ? 'Update' : 'Add'} ${fields.title}`,
     (list) => {
-      if (!id) return [...list, { id: nextId(list), ...fields }];
+      if (!id) {
+        savedId = nextId(list);
+        return [...list, { id: savedId, ...fields }];
+      }
       const i = list.findIndex((p) => p.id === id);
       if (i < 0) throw new Error('This product was deleted somewhere else. Reload the page.');
+      was = list[i];
       list[i] = { ...list[i], ...fields };
       return list;
     },
     images
   );
+  remind(was, products.find((p) => p.id === savedId));
   renderList();
   show('list');
 });
@@ -367,6 +458,7 @@ $('delete').addEventListener('click', async () => {
   $('delete').disabled = true;
   try {
     await save(`Delete ${title}`, (list) => list.filter((p) => p.id !== id));
+    remind(editing, null);
     renderList();
     show('list');
   } catch (e) {

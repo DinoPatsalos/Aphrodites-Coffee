@@ -50,6 +50,14 @@ button:disabled { opacity: .55; cursor: default; }
 .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: #fff; transition: transform .15s; }
 .switch input:checked { background: #2c7a35; }
 .switch input:checked::after { transform: translateX(1.25rem); }
+#todo { margin-top: 3rem; }
+#todo h2 { margin: 0 0 .35rem; font-size: 1.35rem; line-height: 1.25; }
+#todo-rows { margin: 0; padding: 0; list-style: none; }
+#todo-rows li { margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+#todo-rows p { margin: .15rem 0 0; }
+#todo-rows .buttons { gap: .5rem; margin-top: .75rem; }
+.button { border-color: #94847c; font-weight: 650; text-decoration: none; }
+.button:hover { background: #f4f1ef; }
 @media (max-width: 599px) {
   #rows li { grid-template-columns: 72px 1fr auto; }
   #rows .switch { grid-column: 2; grid-row: 2; }

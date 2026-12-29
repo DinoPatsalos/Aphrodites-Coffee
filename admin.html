@@ -7,7 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Aphrodite's Coffee</title>
-<link rel="icon" href="{{base}}favicon.ico">
+<link rel="icon" href="{{base}}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{base}}admin/admin.css">
 </head>
 <body data-repo="{{repo}}" data-base="{{base}}">
@@ -42,6 +44,11 @@
   <p id="status" role="status"></p>
   <div class="head"><div><h1>Products</h1><p id="count"></p></div><button class="main" type="button" id="add">Add product</button></div>
   <ul id="rows"></ul>
+  <section id="todo" aria-labelledby="todo-title" hidden>
+    <h2 id="todo-title">Also update WhatsApp and Google</h2>
+    <p>These do not update by themselves. Change them in the WhatsApp Business app and your <a href="https://business.google.com/" target="_blank" rel="noopener">Google Business Profile</a>, then mark each one done.</p>
+    <ul id="todo-rows"></ul>
+  </section>
 </section>
 
 <form id="edit" hidden novalidate>
