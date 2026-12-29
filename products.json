@@ -44,7 +44,7 @@
     "price_zar": 385,
     "image_url": "/images/products/sardinia-bay-sunset.jpg",
     "category": "Blends",
-    "in_stock": true,
+    "in_stock": false,
     "roast": "Medium-Dark",
     "notes": [
       "Milk Chocolate",
